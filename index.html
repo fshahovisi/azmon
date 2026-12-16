@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>آزمون تعاملی علوم چهارم — فصل ششم: سنگ‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde8f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #f1e9fa;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e2f5fc;
+      --error: #c53030;
+      --error-soft: #fee2e2;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --on-positive: #ffffff;
+      --warning: #d96a00;
+      --warning-soft: #ffedd5;
+      --coin-gold: #d97706;
+      --coin-bright: #fbbf24;
+      --coin-soft: #fef3c7;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects (colored shadows only) */
+      --shadow-pink: 0 6px 20px rgb(194 32 127 / 0.16);
+      --shadow-pink-deep: 0 12px 30px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.16);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.18);
+      --shadow-green: 0 6px 18px rgb(21 128 61 / 0.22);
+      --shadow-red: 0 6px 18px rgb(197 48 48 / 0.22);
+      --shadow-gold: 0 6px 20px rgb(217 119 6 / 0.22);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Fantasy floating background pattern */
+    .fantasy-sky-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.45;
+    }
+
+    .page-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      min-height: 100vh;
+      grid-template-rows: auto 1fr auto auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header & HUD */
+    .top-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .producer-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .producer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-pill-attempt {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .hud-pill-coin {
+      background: var(--coin-soft);
+      color: var(--coin-gold);
+      box-shadow: var(--shadow-gold);
+      font-weight: 900;
+      font-size: 0.95rem;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .hud-pill-coin.pop {
+      transform: scale(1.16);
+    }
+
+    .hud-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 200px;
+      max-width: 340px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Cards & Panels */
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      animation: cardEnter var(--dur-long) var(--ease-bounce);
+    }
+
+    .sticker-card-grape {
+      box-shadow: var(--shadow-grape);
+    }
+    .sticker-card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: 0;
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: 0;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .muted-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.75rem var(--space-lg);
+      min-height: 46px;
+      font-size: var(--body-size);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-green);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Form Controls */
+    .login-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding-inline-start: var(--space-sm);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      outline: none;
+    }
+
+    .inline-error {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-soft);
+      color: var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .inline-error.visible { display: flex; }
+
+    .attempt-lock-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-badges-preview {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .mini-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-sky);
+    }
+    .mini-feature:nth-child(2) { box-shadow: var(--shadow-pink); }
+    .mini-feature:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    /* Stage Intro */
+    .stage-intro-box {
+      display: grid;
+      gap: var(--space-lg);
+      justify-items: start;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+
+    .tag-pill-grape {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .tag-pill-sky {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+    }
+
+    /* Quiz Question View */
+    .question-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .visual-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 175px;
+      overflow: hidden;
+      position: relative;
+    }
+    .visual-stage svg {
+      max-width: 100%;
+      height: auto;
+      max-height: 170px;
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+      line-height: 1.55;
+    }
+
+    /* Stage 1 Options */
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      text-align: right;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 54px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 900;
+      font-size: var(--label-size);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: var(--shadow-red);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Stage 2 True / False */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .tf-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-xl) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 3px solid transparent;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    .tf-btn:hover:not(:disabled) {
+      transform: var(--lift);
+    }
+    .tf-btn-true {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+    .tf-btn-false {
+      background: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+      box-shadow: var(--shadow-red);
+    }
+    .tf-btn.chosen-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .tf-btn.chosen-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .tf-btn.dimmed {
+      opacity: 0.45;
+    }
+
+    /* Stage 3 Card Selection */
+    .cards-instruction-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .cards-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pick-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: right;
+      padding: var(--space-md);
+      min-height: 92px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .pick-card:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+    }
+    .pick-card.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+      transform: translateY(-2px);
+    }
+    .pick-card.card-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+    .pick-card.card-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: var(--shadow-red);
+    }
+    .pick-card-badge {
+      align-self: flex-end;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .pick-card.selected .pick-card-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pick-card.card-correct .pick-card-badge {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .pick-card.card-wrong .pick-card-badge {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      animation: cardEnter var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-banner.visible { display: flex; }
+    .feedback-banner.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+      box-shadow: var(--shadow-green);
+    }
+    .feedback-banner.negative {
+      background: var(--error-soft);
+      color: var(--error);
+      box-shadow: var(--shadow-red);
+    }
+    .feedback-banner.skipped {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .feedback-title {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      margin: 0 0 2px;
+    }
+    .feedback-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    /* Report Card & Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-tile:nth-child(2) { box-shadow: var(--shadow-green); }
+    .metric-tile:nth-child(3) { box-shadow: var(--shadow-red); }
+    .metric-tile:nth-child(4) { box-shadow: var(--shadow-sky); }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-val {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-val-pink { color: var(--primary); }
+    .metric-val-green { color: var(--positive); }
+    .metric-val-red { color: var(--error); }
+    .metric-val-grape { color: var(--secondary); }
+
+    .analysis-callout {
+      background: var(--tertiary-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+    }
+    .analysis-callout h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--body-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .analysis-callout p {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .stage-breakdown {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stage-bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 70px;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .share-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .share-preview-text {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      white-space: pre-line;
+      border: 2px dashed var(--outline-variant);
+    }
+
+    .inline-status {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--positive-soft);
+      color: var(--positive);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    .inline-status.visible { display: inline-flex; }
+
+    /* Reward Shop */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .reward-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+      position: relative;
+    }
+    .reward-card:nth-child(2) { box-shadow: var(--shadow-grape); }
+    .reward-card:nth-child(3) { box-shadow: var(--shadow-pink); }
+    .reward-card.unlocked:hover {
+      transform: var(--lift);
+    }
+    .reward-card.locked {
+      opacity: 0.72;
+    }
+
+    .reward-svg-box {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Prize Celebration Modal/Overlay Stage */
+    .celebration-stage {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      box-shadow: var(--shadow-pink-deep);
+      margin: var(--space-lg) 0;
+      justify-items: center;
+    }
+    .celebration-stage.visible {
+      display: grid;
+      gap: var(--space-md);
+      animation: cardEnter var(--dur-long) var(--ease-bounce);
+    }
+
+    .prize-spotlight {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: var(--space-md) auto;
+    }
+
+    .light-burst {
+      position: absolute;
+      inset: -24px;
+      border-radius: var(--rounded-full);
+      background: radial-gradient(circle, var(--coin-soft) 0%, var(--primary-soft) 50%, transparent 72%);
+      animation: spinSlow 9s linear infinite;
+    }
+
+    .light-rays {
+      position: absolute;
+      inset: -16px;
+      animation: spinSlow 14s linear infinite reverse;
+    }
+
+    .prize-hero-svg {
+      position: relative;
+      z-index: 2;
+      width: 165px;
+      height: 165px;
+      animation: prizePop 650ms var(--ease-bounce);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes prizePop {
+      0% { transform: scale(0.35); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -14px;
+      width: 12px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      animation: confettiFall 2.6s var(--ease-out) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(390px) rotate(540deg) scale(0.8); opacity: 0; }
+    }
+
+    /* Animated SVG Helpers for Quiz Questions */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes flowSlide {
+      0% { transform: translateX(0); opacity: 0.9; }
+      100% { transform: translateX(-28px); opacity: 0.2; }
+    }
+    @keyframes scratchRock {
+      0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+      50% { transform: translate(-22px, 6px) rotate(8deg); }
+    }
+    .anim-float { animation: floatGentle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-pulse { animation: pulseGlow 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-flow { animation: flowSlide 1.8s linear infinite; }
+    .anim-scratch { animation: scratchRock 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    /* Bottom Fantasy Boy & Sports Balls Scene */
+    .fantasy-bottom-scene {
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      margin-top: var(--space-sm);
+    }
+    .fantasy-bottom-scene svg {
+      width: 100%;
+      max-width: 960px;
+      height: auto;
+      display: block;
+    }
+
+    /* Persistent Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-md) var(--space-xl);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .footer-producer {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .hidden-view { display: none !important; }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .sticker-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .login-layout {
+        grid-template-columns: 1fr;
+      }
+      .tf-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .producer-banner {
+        border-radius: var(--rounded);
+        justify-content: center;
+        text-align: center;
+      }
+      .site-footer {
+        border-radius: var(--rounded);
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft Fantasy Background Shapes (Non-intrusive) -->
+  <div class="fantasy-sky-bg" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <circle cx="95" cy="110" r="55" fill="var(--primary-soft)" />
+      <circle cx="1090" cy="140" r="70" fill="var(--tertiary-soft)" />
+      <circle cx="180" cy="640" r="85" fill="var(--secondary-soft)" />
+      <circle cx="1040" cy="610" r="65" fill="var(--coin-soft)" />
+      <path d="M560 70 L572 95 L600 98 L579 116 L585 144 L560 130 L535 144 L541 116 L520 98 L548 95 Z" fill="var(--primary-container)" opacity="0.35" />
+      <path d="M1010 350 L1018 368 L1038 370 L1023 383 L1027 402 L1010 392 L993 402 L997 383 L982 370 L1002 368 Z" fill="var(--tertiary)" opacity="0.22" />
+    </svg>
+  </div>
+
+  <div class="page-grid">
+    <!-- Top Header + Live HUD -->
+    <header class="top-header">
+      <div class="producer-banner">
+        <div class="brand-title">
+          <i data-lucide="gem" aria-hidden="true"></i>
+          <span>علوم چهارم — فصل ششم: <em>سنگ‌ها</em></span>
+        </div>
+        <div class="producer-credit">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>تهیه کننده: فروزان شاه اویسی</span>
+        </div>
+      </div>
+
+      <div class="hud-bar" aria-label="نوار وضعیت بازیکن">
+        <div class="hud-group">
+          <span class="hud-pill" id="hud-student">
+            <i data-lucide="user" aria-hidden="true"></i>
+            <span>دانش‌آموز: مهمان</span>
+          </span>
+          <span class="hud-pill hud-pill-attempt" id="hud-attempt">
+            <i data-lucide="lock" aria-hidden="true"></i>
+            <span>تلاش ۱</span>
+          </span>
+        </div>
+
+        <div class="hud-progress-wrap" id="hud-progress-wrap">
+          <span class="hud-pill" id="hud-q-counter">آماده شروع</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <span class="hud-pill hud-pill-coin" id="hud-coins">
+            <i data-lucide="coins" aria-hidden="true"></i>
+            <span>۰ سکه</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main id="app-stage">
+      <!-- VIEW 1: LOGIN & REGISTRATION -->
+      <section id="view-login" class="sticker-card">
+        <div class="login-layout">
+          <div>
+            <div class="attempt-lock-box" id="login-attempt-badge">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <span>شماره ورود و تلاش شما: تلاش ۱ (ثبت خودکار و غیرقابل تغییر)</span>
+            </div>
+
+            <h1 class="display-title">به دنیای <em>سنگ‌های</em> شگفت‌انگیز خوش آمدی!</h1>
+            <p class="muted-lead">
+              قهرمان پایه چهارم! در این بازی علمی ۱۵ سوال جذاب از فصل ششم کتاب علوم (سنگ‌های رسوبی، آذرین، دگرگونی، فسیل‌ها و کاربرد سنگ‌ها) را بدون محدودیت زمانی پاسخ بده، سکه جمع کن و در پایان جایزه ورزشی مورد علاقه‌ات را ببر!
+            </p>
+
+            <form class="form-grid" onsubmit="handleStartLogin(event)" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="input-fname">نام</label>
+                <input class="pill-input" id="input-fname" type="text" placeholder="مثلاً: امیرعلی" autocomplete="given-name" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-lname">نام خانوادگی</label>
+                <input class="pill-input" id="input-lname" type="text" placeholder="مثلاً: محمدی" autocomplete="family-name" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-class">نام کلاس (پایه چهارم)</label>
+                <input class="pill-input" id="input-class" type="text" placeholder="مثلاً: چهارم الف" required>
+              </div>
+
+              <div class="inline-error" id="login-error" role="alert">
+                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <span>لطفاً نام، نام خانوادگی و نام کلاس خود را کامل بنویس تا مسابقه را شروع کنیم!</span>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="rocket" aria-hidden="true"></i>
+                  <span>شروع بازی و آزمون سنگ‌ها</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="stage-badges-preview">
+            <h2 class="section-title" style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">نقشه راه ۳ مرحله‌ای مسابقه</h2>
+            <div class="mini-feature">
+              <i data-lucide="check-circle-2" aria-hidden="true" style="color: var(--tertiary);"></i>
+              <span>مرحله اول (سوال ۱ تا ۵): چهارگزینه‌ای با انیمیشن سنگ‌ها</span>
+            </div>
+            <div class="mini-feature">
+              <i data-lucide="thumbs-up" aria-hidden="true" style="color: var(--primary);"></i>
+              <span>مرحله دوم (سوال ۶ تا ۱۰): چالش سریع صحیح و غلط</span>
+            </div>
+            <div class="mini-feature">
+              <i data-lucide="layout-grid" aria-hidden="true" style="color: var(--secondary);"></i>
+              <span>مرحله سوم (سوال ۱۱ تا ۱۵): شکار کارت‌های درست (۶ کارت)</span>
+            </div>
+            <div class="mini-feature">
+              <i data-lucide="gift" aria-hidden="true" style="color: var(--coin-gold);"></i>
+              <span>فروشگاه جایزه‌ها: کفش ورزشی، دوچرخه و توپ فوتبال!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: STAGE INTRO -->
+      <section id="view-stage-intro" class="sticker-card sticker-card-grape hidden-view">
+        <div class="stage-intro-box">
+          <span class="tag-pill" id="intro-stage-badge">معرفی مرحله</span>
+          <div class="visual-stage" id="intro-visual" style="width: 100%; min-height: 150px;" aria-hidden="true"></div>
+          <h2 class="display-title" id="intro-title">عنوان مرحله</h2>
+          <p class="muted-lead" id="intro-desc">توضیحات مرحله</p>
+          <div class="btn-row" style="margin-top: 0;">
+            <button type="button" class="btn btn-primary" onclick="beginCurrentStage()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span id="intro-start-btn-text">شروع این مرحله</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: QUESTION STAGE -->
+      <section id="view-question" class="sticker-card hidden-view">
+        <div class="question-header-row">
+          <span class="tag-pill tag-pill-grape" id="q-stage-tag">مرحله اول</span>
+          <span class="tag-pill tag-pill-sky" id="q-number-tag">سوال ۱ از ۱۵</span>
+        </div>
+
+        <div class="visual-stage" id="q-visual" aria-hidden="true"></div>
+
+        <h2 class="question-prompt" id="q-text">متن سوال</h2>
+
+        <div id="q-interactive-area"></div>
+
+        <div class="feedback-banner" id="q-feedback" role="status" aria-live="polite">
+          <i id="q-feedback-icon" data-lucide="sparkles" aria-hidden="true"></i>
+          <div>
+            <p class="feedback-title" id="q-feedback-title"></p>
+            <p class="feedback-desc" id="q-feedback-desc"></p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary hidden-view" id="btn-next-q" onclick="goNextQuestion()">
+            <span id="btn-next-q-label">سوال بعدی</span>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-skip-q" onclick="skipCurrentQuestion()">
+            <i data-lucide="skip-back" aria-hidden="true"></i>
+            <span>فعلاً رد می‌شوم (نزده)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 4: FINAL REPORT CARD -->
+      <section id="view-results" class="sticker-card sticker-card-sky hidden-view">
+        <div class="question-header-row">
+          <span class="tag-pill" id="res-attempt-pill">کارنامه تلاش ۱</span>
+          <span class="tag-pill tag-pill-grape" id="res-student-pill">دانش‌آموز</span>
+        </div>
+
+        <h2 class="display-title">کارنامه <em>علمی</em> تو آماده شد!</h2>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">سکه‌ها و نمره کل</span>
+            <span class="metric-val metric-val-pink" id="res-score-main">۰ از ۱۵</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">پاسخ‌های درست</span>
+            <span class="metric-val metric-val-green" id="res-correct-count">۰ درست</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">پاسخ‌های نادرست</span>
+            <span class="metric-val metric-val-red" id="res-wrong-count">۰ نادرست</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">سوالات نزده</span>
+            <span class="metric-val metric-val-grape" id="res-skipped-count">۰ نزده</span>
+          </div>
+        </div>
+
+        <div class="analysis-callout" id="res-analysis-box">
+          <h3>تحلیل عملکرد و نقاط قوت و ضعف شما</h3>
+          <p id="res-analysis-text"></p>
+        </div>
+
+        <div class="stage-breakdown" id="res-stage-bars"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="openRewardShop()">
+            <i data-lucide="gift" aria-hidden="true"></i>
+            <span>ورود به فروشگاه جایزه‌ها!</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="startNewAttempt()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>تلاش جدید و بازی دوباره</span>
+          </button>
+        </div>
+
+        <div class="share-panel">
+          <h3 class="section-title" style="font-size: var(--subhead-size); margin: 0;">اشتراک‌گذاری سریع کارنامه در پیام‌رسان بله (Bale)</h3>
+          <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">
+            متن فشرده کارنامه زیر بدون خطای 404 در گوشی‌های اندروید و پیام‌رسان بله قابل ارسال است؛ همچنین می‌توانید تصویر کارت کارنامه را دانلود کنید.
+          </p>
+          <div class="share-preview-text" id="share-preview-text"></div>
+          <div class="btn-row" style="margin-top: 0;">
+            <button type="button" class="btn btn-positive" onclick="shareToBaleMobile()">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>ارسال مستقیم به بله / اشتراک‌گذاری</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="copyReportAndLink()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>کپی کارنامه و لینک مستقیم</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="downloadReportCardPng()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>دانلود تصویر کارنامه (PNG)</span>
+            </button>
+          </div>
+          <div class="inline-status" id="share-status" role="status">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span id="share-status-text"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: REWARD SHOP -->
+      <section id="view-shop" class="sticker-card hidden-view">
+        <div class="question-header-row">
+          <span class="tag-pill tag-pill-grape">فروشگاه جایزه‌های قهرمانان</span>
+          <span class="hud-pill hud-pill-coin" id="shop-coin-badge">
+            <i data-lucide="coins" aria-hidden="true"></i>
+            <span>۰ سکه موجودی</span>
+          </span>
+        </div>
+
+        <h2 class="display-title">جایزه <em>قهرمانی</em> خودت را انتخاب کن!</h2>
+        <p class="muted-lead" id="shop-intro-msg">
+          بر اساس سکه‌هایی که در آزمون سنگ‌ها جمع کرده‌ای، روی جایزه بازشده کلیک کن تا جشن قهرمانی شروع شود!
+        </p>
+
+        <!-- Prize Celebration Overlay Box -->
+        <div class="celebration-stage" id="prize-celebration" aria-live="polite">
+          <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+          <div class="prize-spotlight">
+            <div class="light-burst" aria-hidden="true"></div>
+            <svg class="light-rays" viewBox="0 0 200 200" aria-hidden="true">
+              <g fill="var(--coin-bright)" opacity="0.45">
+                <polygon points="100,0 112,70 88,70" />
+                <polygon points="100,200 112,130 88,130" />
+                <polygon points="0,100 70,88 70,112" />
+                <polygon points="200,100 130,88 130,112" />
+                <polygon points="29,29 82,66 66,82" />
+                <polygon points="171,171 118,134 134,118" />
+                <polygon points="171,29 134,82 118,66" />
+                <polygon points="29,171 66,118 82,134" />
+              </g>
+            </svg>
+            <div class="prize-hero-svg" id="celebration-prize-svg"></div>
+          </div>
+          <h3 class="display-title" style="margin: 0; color: var(--primary);">آفرین پسر گلم!</h3>
+          <p class="section-title" id="celebration-prize-title" style="margin: 0;"></p>
+          <p class="muted-lead" style="margin: 0 auto;" id="celebration-prize-subtitle"></p>
+          <div class="btn-row" style="justify-content: center; margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-ghost" onclick="closeCelebration()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>مشاهده بقیه جایزه‌ها</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shop-cards-grid"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="backToReportCard()">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+            <span>بازگشت به کارنامه</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="startNewAttempt()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>تلاش جدید برای سکه بیشتر</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fantasy Sports Balls & Explorer Boy Scene at Bottom (Does not obstruct questions) -->
+    <section class="fantasy-bottom-scene" aria-hidden="true">
+      <svg viewBox="0 0 960 155" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft rolling hills -->
+        <path d="M0 155 L0 112 Q180 65 390 108 T760 100 Q870 86 960 112 L960 155 Z" fill="var(--secondary-soft)" />
+        <path d="M0 155 L0 126 Q240 94 490 122 T960 118 L960 155 Z" fill="var(--primary-soft)" />
+
+        <!-- Cute Rocks on Ground -->
+        <ellipse cx="115" cy="134" rx="34" ry="15" fill="var(--outline)" opacity="0.4" />
+        <path d="M88 134 L98 112 L124 109 L142 126 L138 136 Z" fill="var(--secondary)" opacity="0.7" />
+        <path d="M148 138 L156 125 L176 127 L180 139 Z" fill="var(--tertiary)" opacity="0.6" />
+
+        <!-- Soccer Ball (left) -->
+        <g transform="translate(220, 108)">
+          <circle cx="0" cy="0" r="24" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <polygon points="0,-10 9,-3 6,8 -6,8 -9,-3" fill="var(--on-surface)" />
+          <line x1="0" y1="-10" x2="0" y2="-23" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="9" y1="-3" x2="21" y2="-8" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="-9" y1="-3" x2="-21" y2="-8" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="6" y1="8" x2="15" y2="18" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="-6" y1="8" x2="-15" y2="18" stroke="var(--on-surface)" stroke-width="2" />
+        </g>
+
+        <!-- Basketball (left-center) -->
+        <g transform="translate(305, 118)">
+          <circle cx="0" cy="0" r="21" fill="var(--warning)" stroke="var(--on-surface)" stroke-width="2.2" />
+          <line x1="-21" y1="0" x2="21" y2="0" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="0" y1="-21" x2="0" y2="21" stroke="var(--on-surface)" stroke-width="1.8" />
+          <path d="M-13 -16 Q-2 0 -13 16" fill="none" stroke="var(--on-surface)" stroke-width="1.8" />
+          <path d="M13 -16 Q2 0 13 16" fill="none" stroke="var(--on-surface)" stroke-width="1.8" />
+        </g>
+
+        <!-- Cheerful 12-year-old Boy Explorer in the Center-Right -->
+        <g transform="translate(480, 74)">
+          <!-- Legs & sneakers -->
+          <rect x="-15" y="42" width="11" height="24" rx="5" fill="var(--secondary)" />
+          <rect x="4" y="42" width="11" height="24" rx="5" fill="var(--secondary)" />
+          <rect x="-20" y="62" width="18" height="9" rx="4.5" fill="var(--primary)" />
+          <rect x="3" y="62" width="18" height="9" rx="4.5" fill="var(--primary)" />
+          <!-- Torso (sporty jersey) -->
+          <rect x="-20" y="8" width="40" height="38" rx="14" fill="var(--tertiary)" />
+          <circle cx="0" cy="24" r="8" fill="var(--coin-bright)" />
+          <!-- Arms waving -->
+          <path d="M-20 16 Q-38 2 -34 -12" fill="none" stroke="var(--tertiary)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="-34" cy="-14" r="6" fill="var(--warning-soft)" />
+          <path d="M20 18 Q36 28 38 14" fill="none" stroke="var(--tertiary)" stroke-width="10" stroke-linecap="round" />
+          <!-- Magnifying glass in right hand -->
+          <circle cx="42" cy="4" r="10" fill="var(--tertiary-soft)" stroke="var(--primary)" stroke-width="3" />
+          <line x1="38" y1="12" x2="36" y2="20" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+          <!-- Head & hair & cap -->
+          <circle cx="0" cy="-12" r="20" fill="var(--warning-soft)" />
+          <path d="M-19 -17 Q-12 -36 8 -33 Q22 -28 19 -14 Q6 -24 -19 -17 Z" fill="var(--on-surface)" />
+          <path d="M-14 -24 Q0 -38 18 -24 L27 -21 L-14 -21 Z" fill="var(--primary)" />
+          <!-- Smile & Eyes -->
+          <circle cx="-7" cy="-12" r="2.6" fill="var(--on-surface)" />
+          <circle cx="7" cy="-12" r="2.6" fill="var(--on-surface)" />
+          <path d="M-6 -4 Q0 3 6 -4" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round" />
+        </g>
+
+        <!-- Volleyball (right-center) -->
+        <g transform="translate(650, 114)">
+          <circle cx="0" cy="0" r="21" fill="var(--coin-soft)" stroke="var(--on-surface)" stroke-width="2.2" />
+          <path d="M-18 -9 Q0 0 18 -9" fill="none" stroke="var(--tertiary)" stroke-width="2.5" />
+          <path d="M-9 18 Q0 0 -9 -18" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+          <path d="M9 18 Q0 0 9 -18" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+        </g>
+
+        <!-- Second Soccer Ball & Star Stickers (far right) -->
+        <g transform="translate(775, 112)">
+          <circle cx="0" cy="0" r="19" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.4" />
+          <polygon points="0,-8 7,-2 4,7 -4,7 -7,-2" fill="var(--primary)" />
+        </g>
+        <path d="M860 95 L866 108 L880 110 L870 119 L872 133 L860 126 L848 133 L850 119 L840 110 L854 108 Z" fill="var(--coin-bright)" />
+      </svg>
+    </section>
+
+    <!-- Persistent Footer on All Pages/Stages -->
+    <footer class="site-footer">
+      <span>بازی آزمون تعاملی علوم تجربی پایه چهارم دبستان — فصل ششم: سنگ‌ها</span>
+      <span class="footer-producer">تهیه کننده: فروزان شاه اویسی</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================================================================
+       DATA & QUESTION BANK (Grounded in Grade 4 Science, Ch 6: Rocks)
+       ================================================================ */
+    const STAGE_INTROS = {
+      1: {
+        badge: `مرحله اول از ۳`,
+        title: `کارآگاه <em>سنگ‌ها</em> (سوالات ۱ تا ۵)`,
+        desc: `در این مرحله ۵ سوال چهارگزینه‌ای با تصاویر متحرک جذاب می‌بینی. با هر پاسخ درست، ۱ سکه جایزه می‌گیری و یک قدم به جایزه ورزشی نزدیک‌تر می‌شوی!`,
+        btnText: `شروع مرحله اول`,
+        visualId: `intro-1`
+      },
+      2: {
+        badge: `مرحله دوم از ۳`,
+        title: `چالش سریع <em>صحیح و غلط</em> (سوالات ۶ تا ۱۰)`,
+        desc: `در مرحله دوم باید تشخیص دهی هر جمله علمی درباره سنگ‌ها، فسیل‌ها و منابع زمین «صحیح» است یا «غلط». با دقت بخوان و سکه بگیر!`,
+        btnText: `شروع مرحله دوم`,
+        visualId: `intro-2`
+      },
+      3: {
+        badge: `مرحله سوم از ۳`,
+        title: `شکار <em>کارت‌های درست</em> (سوالات ۱۱ تا ۱۵)`,
+        desc: `در هر سوال ۶ کارت شگفت‌انگیز می‌بینی که حداقل ۲ کارت جواب درست هستند. تا سقف ۳ کارت را انتخاب کن و دکمه «ثبت انتخاب‌ها» را بزن؛ اگر حداقل ۲ کارت درست بگیری، سکه می‌بری!`,
+        btnText: `شروع مرحله سوم`,
+        visualId: `intro-3`
+      }
+    };
+
+    const BASE_QUESTIONS = [
+      /* --- STAGE 1: Multiple Choice (1..5) --- */
+      {
+        id: 1,
+        stage: 1,
+        type: `mc`,
+        topic: `ویژگی و سختی سنگ‌ها`,
+        visual: `coin-scratch`,
+        prompt: `دانش‌آموزان کلاس چهارم برای بررسی سنگ‌های مختلف، یک سکه را روی هر سنگ می‌کشند. هدف از این آزمایش چیست؟`,
+        options: [
+          { text: `بررسی سختی سنگ‌ها و اینکه آیا سکه روی آن‌ها خراش ایجاد می‌کند یا نه`, correct: true },
+          { text: `اندازه‌گیری دقیق جرم و وزن سنگ‌ها با سکه`, correct: false },
+          { text: `تغییر دادن رنگ طبیعی سنگ‌ها در نور خورشید`, correct: false },
+          { text: `ذوب کردن سنگ‌های سخت در دمای اتاق`, correct: false }
+        ],
+        tip: `با کشیدن سکه روی سنگ متوجه می‌شویم سنگ نرم‌تر است (خراش برمی‌دارد) یا سخت‌تر!`
+      },
+      {
+        id: 2,
+        stage: 1,
+        type: `mc`,
+        topic: `سنگ‌های رسوبی`,
+        visual: `river-sediment`,
+        prompt: `سنگ‌های رسوبی چگونه و در چه مکانی تشکیل می‌شوند؟`,
+        options: [
+          { text: `ذره‌های سنگ، شن، ماسه و گل‌ولای توسط رود وارد دریاچه یا دریا می‌شوند و لایه‌لایه ته‌نشین و سخت می‌شوند`, correct: true },
+          { text: `از فوران مواد مذاب بسیار داغ درون آتشفشان و سرد شدن ناگهانی روی کوه`, correct: false },
+          { text: `از یخ زدن آب رودخانه‌ها در فصل زمستان و تبدیل شدن به سنگ یخی`, correct: false },
+          { text: `فقط در آزمایشگاه مدرسه هنگام هم زدن کره و شکلات`, correct: false }
+        ],
+        tip: `رودخانه ذره‌های ریز و درشت را از کوه به دریا می‌برد تا پس از سال‌ها در لایه‌های فشرده، سنگ رسوبی بسازند.`
+      },
+      {
+        id: 3,
+        stage: 1,
+        type: `mc`,
+        topic: `سنگ‌های دگرگونی`,
+        visual: `marble-change`,
+        prompt: `اگر «سنگ آهک» در زیر زمین بر اثر گرما و فشار زیاد تغییر کند، به چه سنگی تبدیل می‌شود؟`,
+        options: [
+          { text: `سنگ مرمر (سنگ دگرگونی)`, correct: true },
+          { text: `سنگ نمک دریایی`, correct: false },
+          { text: `سنگ‌پای آتشفشانی`, correct: false },
+          { text: `ماسه‌سنگ نرم رودخانه`, correct: false }
+        ],
+        tip: `سنگ مرمر یک سنگ دگرگونی زیباست که از تغییر یافتن سنگ آهک به وجود می‌آید.`
+      },
+      {
+        id: 4,
+        stage: 1,
+        type: `mc`,
+        topic: `سنگ‌های آذرین`,
+        visual: `volcano-igneous`,
+        prompt: `سنگ‌های آذرین در اثر کدام پدیده طبیعی تشکیل می‌شوند؟`,
+        options: [
+          { text: `خارج شدن مواد مذاب درون زمین از آتشفشان و سرد و جامد شدن آن‌ها`, correct: true },
+          { text: `ته‌نشین شدن برگ و شاخه درختان در کف برکه‌ها`, correct: false },
+          { text: `وزش بادهای شدید کویری روی تپه‌های شنی`, correct: false },
+          { text: `تبخیر شدن آب شور چشمه‌ها زیر نور ماه`, correct: false }
+        ],
+        tip: `درون زمین بسیار گرم است و سنگ‌ها مذاب‌اند؛ وقتی به سطح زمین می‌آیند و سرد می‌شوند، سنگ آذرین می‌سازند.`
+      },
+      {
+        id: 5,
+        stage: 1,
+        type: `mc`,
+        topic: `آزمایش ذوب و انجماد سنگ‌ها`,
+        visual: `chocolate-lab`,
+        prompt: `در آزمایش ذوب کردن کره و شکلات روی چراغ الکلی و سپس سرد کردن آن‌ها، دانش‌آموزان روش تشکیل کدام گروه سنگ‌ها را شبیه‌سازی می‌کنند؟`,
+        options: [
+          { text: `سنگ‌های آذرین`, correct: true },
+          { text: `سنگ‌های رسوبی`, correct: false },
+          { text: `سنگواره‌ها و فسیل‌ها`, correct: false },
+          { text: `سنگ‌های گچی و نمکی`, correct: false }
+        ],
+        tip: `سنگ‌ها نیز مانند شکلات و کره بر اثر گرمای زیاد ذوب می‌شوند و پس از سرد شدن دوباره جامد می‌گردند.`
+      },
+
+      /* --- STAGE 2: True / False (6..10) --- */
+      {
+        id: 6,
+        stage: 2,
+        type: `tf`,
+        topic: `تنوع سنگ‌ها`,
+        visual: `rock-variety`,
+        prompt: `همه سنگ‌های اطراف ما از نظر رنگ، صافی یا زبری و اندازه ذره‌های تشکیل‌دهنده کاملاً شبیه به هم هستند.`,
+        answer: false,
+        tip: `سنگ‌ها در طبیعت از نظر رنگ، زبری، صافی، سختی و اندازه ذره‌ها بسیار گوناگون هستند.`
+      },
+      {
+        id: 7,
+        stage: 2,
+        type: `tf`,
+        topic: `فسیل‌ها`,
+        visual: `fossil-layers`,
+        prompt: `فسیل‌ها (سنگواره‌ها) بیشتر در میان لایه‌های سنگ‌های رسوبی یافت می‌شوند و به ما درباره جانوران و گیاهان گذشته زمین خبر می‌دهند.`,
+        answer: true,
+        tip: `بقایای جانداران قدیمی میان لایه‌های گل و ماسه حفظ شده و با تبدیل به سنگ رسوبی، فسیل را می‌سازند.`
+      },
+      {
+        id: 8,
+        stage: 2,
+        type: `tf`,
+        topic: `سنگ آهن و کاربرد سنگ‌ها`,
+        visual: `iron-ore`,
+        prompt: `در کارخانه ذوب‌آهن، فلز آهن را از نوعی سنگ طبیعی به نام «سنگ آهن» به دست می‌آورند که در همه جا یافت نمی‌شود.`,
+        answer: true,
+        tip: `سنگ آهن یکی از سنگ‌های ارزشمند طبیعت است که فلز آهن مورد نیاز برای پنجره، دستگیره در و وسایل را می‌سازد.`
+      },
+      {
+        id: 9,
+        stage: 2,
+        type: `tf`,
+        topic: `حفاظت از کوه‌ها و منابع`,
+        visual: `protect-mountain`,
+        prompt: `کندن بی‌رویه سنگ از کوه و زمین هیچ آسیبی به محل زندگی گیاهان و جانوران وارد نمی‌کند و سنگ‌ها هرگز تمام نمی‌شوند.`,
+        answer: false,
+        tip: `سنگ‌ها منابع محدود خدادادی‌اند؛ استخراج بی‌رویه هم منابع را تمام می‌کند و هم به زیستگاه جانداران آسیب می‌زند.`
+      },
+      {
+        id: 10,
+        stage: 2,
+        type: `tf`,
+        topic: `کاربرد روزمره سنگ‌ها`,
+        visual: `daily-uses`,
+        prompt: `مغز مداد، گچ تخته و دیوار، و حتی نمکی که در غذا می‌ریزیم از سنگ‌های گوناگون تهیه می‌شوند.`,
+        answer: true,
+        tip: `بسیاری از وسایل کلاس درس و خانه ما از سنگ‌های گوناگون ساخته می‌شوند.`
+      },
+
+      /* --- STAGE 3: 6-Card Multi-Select (11..15) --- */
+      {
+        id: 11,
+        stage: 3,
+        type: `cards`,
+        topic: `مراحل تشکیل سنگ‌های رسوبی`,
+        visual: `aquarium-layers`,
+        prompt: `در آزمایش ظرف آب و تخته صاف، کدام ذره‌ها توسط رودخانه به دریا و دریاچه حمل شده و لایه‌لایه برای تشکیل سنگ رسوبی ته‌نشین می‌شوند؟`,
+        cards: [
+          { text: `سنگ‌ریزه و شن`, correct: true },
+          { text: `ماسه نرم`, correct: true },
+          { text: `گل‌ولای و ذره‌های ریز کوه`, correct: true },
+          { text: `مواد مذاب داغ آتشفشان`, correct: false },
+          { text: `بطری پلاستیکی و زباله`, correct: false },
+          { text: `ابر و بخار آسمان`, correct: false }
+        ],
+        tip: `سنگ‌ریزه، شن، ماسه و گل‌ولای با آب رود حرکت می‌کنند و در کف دریاچه ته‌نشین می‌شوند.`
+      },
+      {
+        id: 12,
+        stage: 3,
+        type: `cards`,
+        topic: `وسایل ساخته‌شده از سنگ`,
+        visual: `daily-uses`,
+        prompt: `کدام وسایل و مواد زیر در زندگی روزمره از سنگ‌ها به دست می‌آیند؟`,
+        cards: [
+          { text: `مغز مداد و گچ تخته`, correct: true },
+          { text: `نمک خوراکی غذا`, correct: true },
+          { text: `پنجره فلزی و دستگیره در`, correct: true },
+          { text: `بدنه چوبی مداد (از تنه درخت)`, correct: false },
+          { text: `پارچه پشمی لباس`, correct: false },
+          { text: `برگ سبز درختان`, correct: false }
+        ],
+        tip: `مغز مداد، گچ، نمک و فلزات پنجره و دستگیره همگی از سنگ‌های گوناگون به دست می‌آیند.`
+      },
+      {
+        id: 13,
+        stage: 3,
+        type: `cards`,
+        topic: `مقایسه آذرین و دگرگونی`,
+        visual: `volcano-igneous`,
+        prompt: `کدام جملات درباره «سنگ‌های آذرین» و «سنگ‌های دگرگونی» صحیح هستند؟`,
+        cards: [
+          { text: `سنگ‌های آذرین از سرد شدن مواد مذاب آتشفشانی تشکیل می‌شوند`, correct: true },
+          { text: `سنگ مرمر نوعی سنگ دگرگونی است که از تغییر سنگ آهک ایجاد می‌شود`, correct: true },
+          { text: `سنگ آذرین از ته‌نشین شدن برگ درختان در رودخانه می‌سازند`, correct: false },
+          { text: `سنگ دگرگونی فقط در یخچال‌های قطبی به وجود می‌آید`, correct: false },
+          { text: `سنگ آهک نوعی مایع در کارخانه ذوب آهن است`, correct: false },
+          { text: `فسیل‌ها فقط درون مواد مذاب داغ سالم می‌مانند`, correct: false }
+        ],
+        tip: `آتشفشان سازنده سنگ آذرین است و سنگ مرمر از دگرگونی سنگ آهک ایجاد می‌شود.`
+      },
+      {
+        id: 14,
+        stage: 3,
+        type: `cards`,
+        topic: `حفاظت از سنگ‌ها و کوه‌ها`,
+        visual: `protect-mountain`,
+        prompt: `برای حفاظت از سنگ‌ها به عنوان منابع ارزشمند خدادادی و کوه‌ها کدام کارها درست هستند؟`,
+        cards: [
+          { text: `استفاده درست و جلوگیری از اسراف وسایل فلزی و سنگی`, correct: true },
+          { text: `محافظت از زیستگاه گیاهان و جانوران کوهستان`, correct: true },
+          { text: `بازیافت و استفاده دوباره از فلزات و مواد معدنی`, correct: true },
+          { text: `کندن بی‌رویه سنگ‌های کوهستان برای سرگرمی`, correct: false },
+          { text: `ریختن زباله در مسیر رودخانه‌ها و کوه`, correct: false },
+          { text: `مصرف بسیار زیاد تا سنگ‌ها سریع‌تر تمام شوند`, correct: false }
+        ],
+        tip: `حفظ طبیعت کوهستان و پرهیز از اسراف به ماندگاری منابع سنگی زمین کمک می‌کند.`
+      },
+      {
+        id: 15,
+        stage: 3,
+        type: `cards`,
+        topic: `فسیل‌ها و تاریخچه زمین`,
+        visual: `fossil-layers`,
+        prompt: `فسیل‌ها (سنگواره‌ها) در لایه‌های سنگ‌های رسوبی کوه‌ها چه اطلاعات مهمی به دانشمندان می‌دهند؟`,
+        cards: [
+          { text: `نوع و شکل جانوران و گیاهان گذشته زمین`, correct: true },
+          { text: `اینکه منطقه‌ای در گذشته دریا بوده یا خشکی`, correct: true },
+          { text: `تغییرات آب‌وهوای گذشته‌های دور زمین`, correct: true },
+          { text: `دمای هوا در هفته آینده شهر ما`, correct: false },
+          { text: `قیمت وسایل ورزشی در فروشگاه`, correct: false },
+          { text: `سرعت خودروها در بزرگراه`, correct: false }
+        ],
+        tip: `فسیل‌ها مانند کتاب تاریخ طبیعت‌اند و رازهای دریاها و موجودات گذشته را فاش می‌کنند.`
+      }
+    ];
+
+    const PRIZES = [
+      {
+        id: `shoes`,
+        name: `کفش‌های ورزشی`,
+        rangeLabel: `۱ تا ۵ سکه`,
+        minCoins: 1,
+        subtitle: `عالیه قهرمان! با این کفش‌های ورزشی پرانرژی آماده‌ی دویدن و کشف سنگ‌های تازه هستی!`
+      },
+      {
+        id: `bike`,
+        name: `دوچرخه`,
+        rangeLabel: `۵ تا ۱۰ سکه`,
+        minCoins: 5,
+        subtitle: `فوق‌العاده‌ست! با این دوچرخه کوهستان می‌تونی تا پای کوه رکاب بزنی و سنگ‌های مختلف رو ببینی!`
+      },
+      {
+        id: `soccer`,
+        name: `توپ فوتبال`,
+        rangeLabel: `۱۰ تا ۱۵ سکه`,
+        minCoins: 10,
+        subtitle: `کاپیتان طلایی علوم! امتیاز درخشان تو جایزه بزرگ توپ فوتبال قهرمانی رو برنده شد!`
+      }
+    ];
+
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    /* ================================================================
+       APP STATE
+       ================================================================ */
+    const appState = {
+      attemptCount: 1,
+      student: { fname: ``, lname: ``, className: `` },
+      questions: [],
+      currentIndex: 0,
+      coins: 0,
+      results: [], // { id, stage, topic, status: 'correct' | 'wrong' | 'skipped' }
+      selectedCards: [],
+      currentView: `login`,
+      answeredCurrent: false,
+      lastShownIntroStage: 0
+    };
+
+    /* ================================================================
+       UTILITIES & PERSISTENCE (via notebookAppApi)
+       ================================================================ */
+    function toPersianDigits(num) {
+      const digits = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, function(d) { return digits[Number(d)]; });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function prepareRandomizedQuestions() {
+      let lastCorrectIdx = -1;
+      const prepared = [];
+      for (let i = 0; i < BASE_QUESTIONS.length; i++) {
+        const q = BASE_QUESTIONS[i];
+        if (q.type === `mc`) {
+          let shuffledOpts = shuffleArray(q.options);
+          let correctIdx = shuffledOpts.findIndex(function(o) { return o.correct; });
+          // Ensure no two consecutive Stage 1 questions share the same correct option slot
+          let guard = 0;
+          while (correctIdx === lastCorrectIdx && guard < 10) {
+            shuffledOpts = shuffleArray(q.options);
+            correctIdx = shuffledOpts.findIndex(function(o) { return o.correct; });
+            guard++;
+          }
+          lastCorrectIdx = correctIdx;
+          prepared.push({
+            id: q.id,
+            stage: q.stage,
+            type: q.type,
+            topic: q.topic,
+            visual: q.visual,
+            prompt: q.prompt,
+            options: shuffledOpts,
+            tip: q.tip
+          });
+        } else if (q.type === `cards`) {
+          const shuffledCards = shuffleArray(q.cards);
+          prepared.push({
+            id: q.id,
+            stage: q.stage,
+            type: q.type,
+            topic: q.topic,
+            visual: q.visual,
+            prompt: q.prompt,
+            cards: shuffledCards,
+            tip: q.tip
+          });
+        } else {
+          prepared.push({
+            id: q.id,
+            stage: q.stage,
+            type: q.type,
+            topic: q.topic,
+            visual: q.visual,
+            prompt: q.prompt,
+            answer: q.answer,
+            tip: q.tip
+          });
+        }
+      }
+      return prepared;
+    }
+
+    async function savePersistedAttemptData(extra) {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          attemptCount: appState.attemptCount,
+          lastStudent: appState.student,
+          lastCoins: appState.coins,
+          updatedAt: Date.now(),
+          extra: extra || null
+        });
+      } catch (e) {
+        // Non-fatal in preview
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ================================================================
+       ANIMATED SVG LIBRARY (Questions, Stage Intros, & Prizes)
+       ================================================================ */
+    function getAnimatedVisualSvg(key) {
+      if (key === `coin-scratch` || key === `intro-1`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="95" width="90" height="36" rx="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2.5" />
+          <path d="M40 95 L56 66 L96 64 L112 95 Z" fill="var(--secondary)" opacity="0.8" />
+          <path d="M145 96 L158 60 L205 56 L225 96 Z" fill="var(--outline)" opacity="0.7" />
+          <line x1="168" y1="74" x2="198" y2="79" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" />
+          <g class="anim-scratch">
+            <circle cx="182" cy="54" r="18" fill="var(--coin-bright)" stroke="var(--coin-gold)" stroke-width="3" />
+            <text x="182" y="59" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">سکه</text>
+          </g>
+          <circle class="anim-pulse" cx="72" cy="48" r="18" fill="var(--tertiary-soft)" stroke="var(--primary)" stroke-width="3" />
+          <line x1="85" y1="61" x2="98" y2="74" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (key === `river-sediment` || key === `aquarium-layers`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="25" width="200" height="105" rx="16" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="3" />
+          <rect x="33" y="96" width="194" height="12" rx="4" fill="var(--warning)" opacity="0.65" />
+          <rect x="33" y="109" width="194" height="10" rx="4" fill="var(--secondary)" opacity="0.55" />
+          <rect x="33" y="119" width="194" height="9" rx="4" fill="var(--outline)" opacity="0.75" />
+          <line x1="40" y1="45" x2="115" y2="85" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+          <circle class="anim-flow" cx="145" cy="65" r="6" fill="var(--primary)" />
+          <circle class="anim-flow" cx="180" cy="78" r="5" fill="var(--secondary)" />
+          <circle class="anim-flow" cx="205" cy="58" r="4" fill="var(--warning)" />
+          <path d="M40 35 Q90 28 140 35 T225 35" fill="none" stroke="var(--tertiary)" stroke-width="3" />
+        </svg>`;
+      }
+      if (key === `marble-change`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="45" width="76" height="62" rx="12" fill="var(--outline-variant)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="60" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">سنگ آهک</text>
+          <g class="anim-pulse">
+            <path d="M110 76 L142 76" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+            <polygon points="148,76 135,66 135,86" fill="var(--primary)" />
+            <text x="128" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)">گرما و فشار</text>
+          </g>
+          <rect x="160" y="40" width="80" height="70" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+          <path d="M168 55 Q195 70 228 50 M172 92 Q200 78 232 98" fill="none" stroke="var(--primary-container)" stroke-width="2.5" />
+          <text x="200" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="var(--secondary)">سنگ مرمر</text>
+        </svg>`;
+      }
+      if (key === `volcano-igneous`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 132 L102 45 L158 45 L220 132 Z" fill="var(--secondary)" opacity="0.85" />
+          <path d="M112 45 L120 90 L135 65 L146 95 L152 45 Z" fill="var(--warning)" />
+          <g class="anim-float">
+            <circle cx="130" cy="28" r="10" fill="var(--primary)" />
+            <circle cx="110" cy="22" r="7" fill="var(--warning)" />
+            <circle cx="152" cy="20" r="6" fill="var(--coin-bright)" />
+          </g>
+          <path d="M18 132 L60 105 L82 132 Z" fill="var(--on-surface)" opacity="0.7" />
+          <path d="M192 132 L212 108 L242 132 Z" fill="var(--on-surface)" opacity="0.7" />
+        </svg>`;
+      }
+      if (key === `chocolate-lab`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <line x1="95" y1="90" x2="80" y2="134" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+          <line x1="165" y1="90" x2="180" y2="134" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+          <line x1="85" y1="90" x2="175" y2="90" stroke="var(--outline)" stroke-width="4" stroke-linecap="round" />
+          <path d="M90 56 L170 56 L160 86 L100 86 Z" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+          <rect x="106" y="64" width="22" height="16" rx="4" fill="var(--coin-bright)" />
+          <rect x="132" y="64" width="22" height="16" rx="4" fill="var(--on-surface)" opacity="0.8" />
+          <path class="anim-pulse" d="M130 96 Q142 114 130 124 Q118 114 130 96 Z" fill="var(--warning)" />
+          <rect x="112" y="124" width="36" height="14" rx="6" fill="var(--tertiary)" />
+        </svg>`;
+      }
+      if (key === `fossil-layers` || key === `intro-3`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="24" width="200" height="32" rx="8" fill="var(--secondary-soft)" />
+          <rect x="30" y="59" width="200" height="36" rx="8" fill="var(--warning-soft)" />
+          <rect x="30" y="98" width="200" height="32" rx="8" fill="var(--primary-soft)" />
+          <g class="anim-pulse" transform="translate(130, 77)">
+            <circle cx="0" cy="0" r="24" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+            <path d="M0 0 C5 -5 11 2 6 8 C-2 15 -14 6 -10 -7 C-5 -19 14 -16 17 -1" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>`;
+      }
+      if (key === `iron-ore` || key === `daily-uses`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 115 L52 65 L95 55 L118 115 Z" fill="var(--outline)" />
+          <circle cx="68" cy="88" r="5" fill="var(--coin-bright)" />
+          <circle cx="88" cy="76" r="6" fill="var(--primary)" />
+          <g class="anim-float">
+            <rect x="145" y="45" width="16" height="65" rx="4" fill="var(--coin-bright)" stroke="var(--on-surface)" stroke-width="2" />
+            <polygon points="145,45 161,45 153,28" fill="var(--on-surface)" />
+            <rect x="182" y="52" width="38" height="54" rx="10" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="3" />
+            <text x="201" y="84" text-anchor="middle" font-size="13" font-weight="900" fill="var(--tertiary)">نمک</text>
+          </g>
+        </svg>`;
+      }
+      if (key === `protect-mountain`) {
+        return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 130 L95 38 L155 130 Z" fill="var(--secondary)" opacity="0.8" />
+          <path d="M110 130 L175 48 L235 130 Z" fill="var(--tertiary)" opacity="0.75" />
+          <circle cx="58" cy="112" r="14" fill="var(--positive)" />
+          <rect x="55" y="118" width="6" height="14" fill="var(--on-surface)" />
+          <g class="anim-float">
+            <path d="M130 22 C142 12 162 20 162 35 C162 52 130 68 130 68 C130 68 98 52 98 35 C98 20 118 12 130 22 Z" fill="var(--primary)" />
+          </g>
+        </svg>`;
+      }
+      /* Default / rock-variety / intro-2 */
+      return `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+        <g class="anim-float">
+          <path d="M35 110 L55 62 L95 58 L112 110 Z" fill="var(--primary)" opacity="0.85" />
+          <circle cx="145" cy="84" r="28" fill="var(--tertiary)" opacity="0.85" />
+          <path d="M180 110 L195 54 L232 68 L225 110 Z" fill="var(--secondary)" opacity="0.85" />
+        </g>
+        <circle class="anim-pulse" cx="75" cy="36" r="8" fill="var(--coin-bright)" />
+        <circle class="anim-pulse" cx="195" cy="34" r="6" fill="var(--primary-container)" />
+      </svg>`;
+    }
+
+    function getPrizeSvg(prizeId) {
+      if (prizeId === `shoes`) {
+        return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 108 L138 108 C144 108 144 120 136 122 L22 122 C16 122 16 108 22 108 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3" />
+          <path d="M26 108 L34 58 L62 60 C72 80 96 86 132 94 C138 96 140 108 134 108 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3" />
+          <path d="M62 72 L78 82 M72 68 L88 78" stroke="var(--surface-container-low)" stroke-width="4" stroke-linecap="round" />
+          <circle cx="48" cy="88" r="7" fill="var(--coin-bright)" />
+        </svg>`;
+      }
+      if (prizeId === `bike`) {
+        return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="38" cy="112" r="26" fill="none" stroke="var(--on-surface)" stroke-width="6" />
+          <circle cx="38" cy="112" r="7" fill="var(--primary)" />
+          <circle cx="122" cy="112" r="26" fill="none" stroke="var(--on-surface)" stroke-width="6" />
+          <circle cx="122" cy="112" r="7" fill="var(--primary)" />
+          <path d="M38 112 L74 112 L106 72 L62 72 Z" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linejoin="round" />
+          <line x1="74" y1="112" x2="56" y2="56" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" />
+          <line x1="46" y1="56" x2="68" y2="56" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round" />
+          <path d="M122 112 L100 54 L116 50" fill="none" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round" />
+        </svg>`;
+      }
+      /* soccer */
+      return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="56" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="4" />
+        <polygon points="80,56 102,72 94,98 66,98 58,72" fill="var(--on-surface)" />
+        <polygon points="80,24 94,34 80,44 66,34" fill="var(--primary)" />
+        <polygon points="132,68 126,86 112,76 118,58" fill="var(--secondary)" />
+        <polygon points="28,68 34,86 48,76 42,58" fill="var(--tertiary)" />
+        <line x1="80" y1="56" x2="80" y2="44" stroke="var(--on-surface)" stroke-width="3" />
+        <line x1="102" y1="72" x2="115" y2="68" stroke="var(--on-surface)" stroke-width="3" />
+        <line x1="58" y1="72" x2="45" y2="68" stroke="var(--on-surface)" stroke-width="3" />
+        <line x1="94" y1="98" x2="112" y2="122" stroke="var(--on-surface)" stroke-width="3" />
+        <line x1="66" y1="98" x2="48" y2="122" stroke="var(--on-surface)" stroke-width="3" />
+      </svg>`;
+    }
+
+    /* ================================================================
+       VIEW ROUTING & HUD UPDATES
+       ================================================================ */
+    function showView(viewKey) {
+      const views = [`login`, `stage-intro`, `question`, `results`, `shop`];
+      for (let i = 0; i < views.length; i++) {
+        const el = document.getElementById(`view-` + views[i]);
+        if (el) {
+          if (views[i] === viewKey) {
+            el.classList.remove(`hidden-view`);
+          } else {
+            el.classList.add(`hidden-view`);
+          }
+        }
+      }
+      appState.currentView = viewKey;
+      updateHud();
+      refreshIcons();
+    }
+
+    function updateHud(popCoin) {
+      const studentEl = document.getElementById(`hud-student`);
+      const attemptEl = document.getElementById(`hud-attempt`);
+      const coinsEl = document.getElementById(`hud-coins`);
+      const qCounterEl = document.getElementById(`hud-q-counter`);
+      const progressFill = document.getElementById(`hud-progress-fill`);
+      const loginBadge = document.getElementById(`login-attempt-badge`);
+
+      if (studentEl) {
+        const fullName = appState.student.fname
+          ? appState.student.fname + ` ` + appState.student.lname + ` (` + appState.student.className + `)`
+          : `دانش‌آموز: مهمان`;
+        studentEl.innerHTML = `<i data-lucide="user" aria-hidden="true"></i><span>` + fullName + `</span>`;
+      }
+
+      if (attemptEl) {
+        attemptEl.innerHTML = `<i data-lucide="lock" aria-hidden="true"></i><span>تلاش ` + toPersianDigits(appState.attemptCount) + `</span>`;
+      }
+
+      if (loginBadge) {
+        loginBadge.innerHTML = `<i data-lucide="shield-check" aria-hidden="true"></i><span>شماره ورود و تلاش شما: تلاش ` + toPersianDigits(appState.attemptCount) + ` (ثبت خودکار و غیرقابل تغییر)</span>`;
+      }
+
+      if (coinsEl) {
+        coinsEl.innerHTML = `<i data-lucide="coins" aria-hidden="true"></i><span>` + toPersianDigits(appState.coins) + ` سکه</span>`;
+        if (popCoin) {
+          coinsEl.classList.remove(`pop`);
+          void coinsEl.offsetWidth;
+          coinsEl.classList.add(`pop`);
+          setTimeout(function() { coinsEl.classList.remove(`pop`); }, 450);
+        }
+      }
+
+      if (qCounterEl && progressFill) {
+        if (appState.currentView === `login`) {
+          qCounterEl.textContent = `آماده شروع`;
+          progressFill.style.width = `0%`;
+        } else if (appState.currentView === `results` || appState.currentView === `shop`) {
+          qCounterEl.textContent = `پایان ۱۵ سوال`;
+          progressFill.style.width = `100%`;
+        } else {
+          const currentNum = appState.currentIndex + 1;
+          qCounterEl.textContent = `سوال ` + toPersianDigits(currentNum) + ` از ۱۵`;
+          const pct = Math.round((appState.results.length / 15) * 100);
+          progressFill.style.width = pct + `%`;
+        }
+      }
+    }
+
+    /* ================================================================
+       LOGIN & QUIZ FLOW
+       ================================================================ */
+    function handleStartLogin(event) {
+      event.preventDefault();
+      const fnameInput = document.getElementById(`input-fname`);
+      const lnameInput = document.getElementById(`input-lname`);
+      const classInput = document.getElementById(`input-class`);
+      const errBox = document.getElementById(`login-error`);
+
+      if (!fnameInput || !lnameInput || !classInput) return;
+
+      const fname = fnameInput.value.trim();
+      const lname = lnameInput.value.trim();
+      const className = classInput.value.trim();
+
+      if (!fname || !lname || !className) {
+        if (errBox) errBox.classList.add(`visible`);
+        return;
+      }
+
+      if (errBox) errBox.classList.remove(`visible`);
+
+      appState.student = { fname: fname, lname: lname, className: className };
+      appState.questions = prepareRandomizedQuestions();
+      appState.currentIndex = 0;
+      appState.coins = 0;
+      appState.results = [];
+      appState.selectedCards = [];
+      appState.answeredCurrent = false;
+      appState.lastShownIntroStage = 0;
+
+      savePersistedAttemptData({ event: `quiz_started` });
+      openStageIntro(1);
+    }
+
+    function openStageIntro(stageNum) {
+      const info = STAGE_INTROS[stageNum];
+      if (!info) return;
+      appState.lastShownIntroStage = stageNum;
+
+      const badge = document.getElementById(`intro-stage-badge`);
+      const title = document.getElementById(`intro-title`);
+      const desc = document.getElementById(`intro-desc`);
+      const visual = document.getElementById(`intro-visual`);
+      const btnText = document.getElementById(`intro-start-btn-text`);
+
+      if (badge) badge.textContent = info.badge;
+      if (title) title.innerHTML = info.title;
+      if (desc) desc.textContent = info.desc;
+      if (visual) visual.innerHTML = getAnimatedVisualSvg(info.visualId);
+      if (btnText) btnText.textContent = info.btnText;
+
+      showView(`stage-intro`);
+    }
+
+    function beginCurrentStage() {
+      renderCurrentQuestion();
+      showView(`question`);
+    }
+
+    /* ================================================================
+       QUESTION RENDERING & INTERACTIONS
+       ================================================================ */
+    function renderCurrentQuestion() {
+      const q = appState.questions[appState.currentIndex];
+      if (!q) return;
+
+      appState.answeredCurrent = false;
+      appState.selectedCards = [];
+
+      const stageTag = document.getElementById(`q-stage-tag`);
+      const numTag = document.getElementById(`q-number-tag`);
+      const visualEl = document.getElementById(`q-visual`);
+      const textEl = document.getElementById(`q-text`);
+      const areaEl = document.getElementById(`q-interactive-area`);
+      const fbBox = document.getElementById(`q-feedback`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const nextLabel = document.getElementById(`btn-next-q-label`);
+      const skipBtn = document.getElementById(`btn-skip-q`);
+
+      const stageNames = {
+        1: `مرحله اول — چهارگزینه‌ای`,
+        2: `مرحله دوم — صحیح و غلط`,
+        3: `مرحله سوم — کارت‌ها`
+      };
+
+      if (stageTag) stageTag.textContent = stageNames[q.stage] || ``;
+      if (numTag) numTag.textContent = `سوال ` + toPersianDigits(appState.currentIndex + 1) + ` از ۱۵`;
+      if (visualEl) visualEl.innerHTML = getAnimatedVisualSvg(q.visual);
+      if (textEl) textEl.textContent = q.prompt;
+      if (fbBox) {
+        fbBox.className = `feedback-banner`;
+      }
+      if (nextBtn) nextBtn.classList.add(`hidden-view`);
+      if (nextLabel) {
+        nextLabel.textContent = appState.currentIndex === 14 ? `مشاهده کارنامه نهایی` : `سوال بعدی`;
+      }
+      if (skipBtn) skipBtn.classList.remove(`hidden-view`);
+
+      if (!areaEl) return;
+
+      if (q.type === `mc`) {
+        let html = `<div class="options-grid">`;
+        for (let i = 0; i < q.options.length; i++) {
+          html += `<button type="button" class="option-btn" id="mc-opt-` + i + `" onclick="selectMcOption(` + i + `)">
+            <span class="option-letter">` + PERSIAN_LETTERS[i] + `</span>
+            <span>` + q.options[i].text + `</span>
+          </button>`;
+        }
+        html += `</div>`;
+        areaEl.innerHTML = html;
+      } else if (q.type === `tf`) {
+        areaEl.innerHTML = `<div class="tf-grid">
+          <button type="button" class="tf-btn tf-btn-true" id="tf-btn-true" onclick="selectTfOption(true)">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>صحیح</span>
+          </button>
+          <button type="button" class="tf-btn tf-btn-false" id="tf-btn-false" onclick="selectTfOption(false)">
+            <i data-lucide="x-circle" aria-hidden="true"></i>
+            <span>غلط</span>
+          </button>
+        </div>`;
+      } else if (q.type === `cards`) {
+        let html = `<div class="cards-instruction-bar">
+          <span>حداقل ۲ کارت درست را انتخاب کن (حداکثر ۳ انتخاب مجاز است)</span>
+          <span id="cards-picked-counter">انتخاب شده: ۰ از ۳</span>
+        </div>
+        <div class="cards-grid-6">`;
+        for (let i = 0; i < q.cards.length; i++) {
+          html += `<button type="button" class="pick-card" id="pick-card-` + i + `" onclick="toggleStage3Card(` + i + `)">
+            <span>` + q.cards[i].text + `</span>
+            <span class="pick-card-badge" id="pick-badge-` + i + `">انتخاب کارت</span>
+          </button>`;
+        }
+        html += `</div>
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-secondary" id="btn-submit-cards" onclick="submitStage3Cards()" disabled>
+            <i data-lucide="check-square" aria-hidden="true"></i>
+            <span>ثبت کارت‌های انتخاب‌شده</span>
+          </button>
+        </div>`;
+        areaEl.innerHTML = html;
+      }
+
+      updateHud();
+      refreshIcons();
+    }
+
+    function showFeedback(kind, titleText, descText) {
+      const fbBox = document.getElementById(`q-feedback`);
+      const fbTitle = document.getElementById(`q-feedback-title`);
+      const fbDesc = document.getElementById(`q-feedback-desc`);
+      const fbIcon = document.getElementById(`q-feedback-icon`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const skipBtn = document.getElementById(`btn-skip-q`);
+
+      if (fbTitle) fbTitle.textContent = titleText;
+      if (fbDesc) fbDesc.textContent = descText;
+      if (fbIcon) {
+        const iconName = kind === `positive` ? `sparkles` : (kind === `negative` ? `alert-triangle` : `fast-forward`);
+        fbIcon.setAttribute(`data-lucide`, iconName);
+      }
+      if (fbBox) {
+        fbBox.className = `feedback-banner visible ` + kind;
+      }
+      if (nextBtn) nextBtn.classList.remove(`hidden-view`);
+      if (skipBtn) skipBtn.classList.add(`hidden-view`);
+      refreshIcons();
+    }
+
+    function selectMcOption(idx) {
+      if (appState.answeredCurrent) return;
+      const q = appState.questions[appState.currentIndex];
+      if (!q || q.type !== `mc`) return;
+
+      appState.answeredCurrent = true;
+      const chosen = q.options[idx];
+      const isCorrect = Boolean(chosen && chosen.correct);
+
+      for (let i = 0; i < q.options.length; i++) {
+        const btn = document.getElementById(`mc-opt-` + i);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (q.options[i].correct) {
+          btn.classList.add(`is-correct`);
+        } else if (i === idx && !isCorrect) {
+          btn.classList.add(`is-wrong`);
+        }
+      }
+
+      if (isCorrect) {
+        appState.coins += 1;
+        appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `correct` });
+        showFeedback(`positive`, `آفرین پسر گلم! +۱ سکه دریافت کردی`, q.tip);
+        updateHud(true);
+      } else {
+        appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `wrong` });
+        showFeedback(`negative`, `بیشتر دقت کن!`, `گزینه سبز رنگ پاسخ درست است. ` + q.tip);
+        updateHud(false);
+      }
+    }
+
+    function selectTfOption(chosenBool) {
+      if (appState.answeredCurrent) return;
+      const q = appState.questions[appState.currentIndex];
+      if (!q || q.type !== `tf`) return;
+
+      appState.answeredCurrent = true;
+      const isCorrect = (chosenBool === q.answer);
+
+      const trueBtn = document.getElementById(`tf-btn-true`);
+      const falseBtn = document.getElementById(`tf-btn-false`);
+
+      if (trueBtn) trueBtn.disabled = true;
+      if (falseBtn) falseBtn.disabled = true;
+
+      if (q.answer === true) {
+        if (trueBtn) trueBtn.classList.add(`chosen-correct`);
+        if (falseBtn) {
+          if (chosenBool === false) falseBtn.classList.add(`chosen-wrong`);
+          else falseBtn.classList.add(`dimmed`);
+        }
+      } else {
+        if (falseBtn) falseBtn.classList.add(`chosen-correct`);
+        if (trueBtn) {
+          if (chosenBool === true) trueBtn.classList.add(`chosen-wrong`);
+          else trueBtn.classList.add(`dimmed`);
+        }
+      }
+
+      if (isCorrect) {
+        appState.coins += 1;
+        appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `correct` });
+        showFeedback(`positive`, `آفرین پسر گلم! +۱ سکه گرفتی`, q.tip);
+        updateHud(true);
+      } else {
+        appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `wrong` });
+        showFeedback(`negative`, `بیشتر دقت کن!`, `جواب درست «` + (q.answer ? `صحیح` : `غلط`) + `» بود. ` + q.tip);
+        updateHud(false);
+      }
+    }
+
+    function toggleStage3Card(cardIdx) {
+      if (appState.answeredCurrent) return;
+      const pos = appState.selectedCards.indexOf(cardIdx);
+      const cardBtn = document.getElementById(`pick-card-` + cardIdx);
+      const badgeEl = document.getElementById(`pick-badge-` + cardIdx);
+
+      if (pos !== -1) {
+        appState.selectedCards.splice(pos, 1);
+        if (cardBtn) cardBtn.classList.remove(`selected`);
+        if (badgeEl) badgeEl.textContent = `انتخاب کارت`;
+      } else {
+        if (appState.selectedCards.length >= 3) {
+          // Deselect oldest if user clicks a 4th so interaction stays fluid
+          const removed = appState.selectedCards.shift();
+          const oldBtn = document.getElementById(`pick-card-` + removed);
+          const oldBadge = document.getElementById(`pick-badge-` + removed);
+          if (oldBtn) oldBtn.classList.remove(`selected`);
+          if (oldBadge) oldBadge.textContent = `انتخاب کارت`;
+        }
+        appState.selectedCards.push(cardIdx);
+        if (cardBtn) cardBtn.classList.add(`selected`);
+        if (badgeEl) badgeEl.textContent = `انتخاب شد`;
+      }
+
+      const counter = document.getElementById(`cards-picked-counter`);
+      if (counter) {
+        counter.textContent = `انتخاب شده: ` + toPersianDigits(appState.selectedCards.length) + ` از ۳`;
+      }
+      const submitBtn = document.getElementById(`btn-submit-cards`);
+      if (submitBtn) {
+        submitBtn.disabled = appState.selectedCards.length < 2;
+      }
+    }
+
+    function submitStage3Cards() {
+      if (appState.answeredCurrent) return;
+      const q = appState.questions[appState.currentIndex];
+      if (!q || q.type !== `cards` || appState.selectedCards.length < 2) return;
+
+      appState.answeredCurrent = true;
+      let correctPickedCount = 0;
+
+      for (let i = 0; i < q.cards.length; i++) {
+        const cardBtn = document.getElementById(`pick-card-` + i);
+        const badgeEl = document.getElementById(`pick-badge-` + i);
+        const wasPicked = appState.selectedCards.indexOf(i) !== -1;
+        const isTrueCard = q.cards[i].correct;
+
+        if (cardBtn) {
+          cardBtn.disabled = true;
+          cardBtn.classList.remove(`selected`);
+        }
+
+        if (isTrueCard) {
+          if (wasPicked) correctPickedCount += 1;
+          if (cardBtn) cardBtn.classList.add(`card-correct`);
+          if (badgeEl) badgeEl.textContent = wasPicked ? `درست ✓` : `کارت درست`;
+        } else if (wasPicked) {
+          if (cardBtn) cardBtn.classList.add(`card-wrong`);
+          if (badgeEl) badgeEl.textContent = `نادرست ✕`;
+        }
+      }
+
+      const submitBtn = document.getElementById(`btn-submit-cards`);
+      if (submitBtn) submitBtn.disabled = true;
+
+      if (correctPickedCount >= 2) {
+        appState.coins += 1;
+        appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `correct` });
+        showFeedback(`positive`, `آفرین پسر گلم! ` + toPersianDigits(correctPickedCount) + ` کارت درست پیدا کردی (+۱ سکه)`, q.tip);
+        updateHud(true);
+      } else {
+        appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `wrong` });
+        showFeedback(`negative`, `بیشتر دقت کن!`, `برای دریافت سکه باید حداقل ۲ کارت درست را انتخاب می‌کردی. کارت‌های سبز پاسخ‌های درست هستند. ` + q.tip);
+        updateHud(false);
+      }
+    }
+
+    function skipCurrentQuestion() {
+      if (appState.answeredCurrent) return;
+      const q = appState.questions[appState.currentIndex];
+      if (!q) return;
+
+      appState.answeredCurrent = true;
+      appState.results.push({ id: q.id, stage: q.stage, topic: q.topic, status: `skipped` });
+      showFeedback(`skipped`, `این سوال به عنوان «نزده» ثبت شد`, `می‌توانی به سوال بعدی بروی و در تلاش بعدی دوباره امتحان کنی!`);
+      updateHud(false);
+    }
+
+    function goNextQuestion() {
+      if (appState.currentIndex >= 14) {
+        renderResultsReportCard();
+        showView(`results`);
+        return;
+      }
+
+      appState.currentIndex += 1;
+      const nextQ = appState.questions[appState.currentIndex];
+
+      if (nextQ && nextQ.stage !== appState.lastShownIntroStage) {
+        openStageIntro(nextQ.stage);
+      } else {
+        renderCurrentQuestion();
+        showView(`question`);
+      }
+    }
+
+    /* ================================================================
+       REPORT CARD, ANALYTICS & BALE SHARING
+       ================================================================ */
+    function buildPerformanceAnalysis() {
+      const correct = appState.results.filter(function(r) { return r.status === `correct`; });
+      const wrongOrSkipped = appState.results.filter(function(r) { return r.status !== `correct`; });
+
+      const s1Correct = correct.filter(function(r) { return r.stage === 1; }).length;
+      const s2Correct = correct.filter(function(r) { return r.stage === 2; }).length;
+      const s3Correct = correct.filter(function(r) { return r.stage === 3; }).length;
+
+      let line1 = ``;
+      let line2 = ``;
+
+      if (correct.length >= 13) {
+        line1 = `فوق‌العاده بود قهرمان! تسلط خیلی بالایی روی سنگ‌های رسوبی، آذرین، دگرگونی و کاربرد سنگ‌ها داری.`;
+      } else if (correct.length >= 9) {
+        line1 = `عملکرد خیلی خوبی داشتی! بخش اصلی مفاهیم فصل ششم سنگ‌ها را به خوبی یاد گرفته‌ای.`;
+      } else if (correct.length >= 5) {
+        line1 = `شروع خوبی بود پسر گلم! در بخش‌هایی از آزمون سکه گرفتی و با کمی مرور قوی‌تر می‌شوی.`;
+      } else {
+        line1 = `تلاش ارزشمندی کردی! یک بار دیگر کتاب علوم فصل سنگ‌ها را مرور کن و در تلاش بعدی رکوردت را بشکن.`;
+      }
+
+      // Strength & weakness highlight
+      const stageScores = [
+        { name: `شناخت انواع سنگ‌ها (مرحله اول)`, score: s1Correct },
+        { name: `مفاهیم فسیل و کاربردها (مرحله دوم)`, score: s2Correct },
+        { name: `طبقه‌بندی و حفاظت از سنگ‌ها (مرحله سوم)`, score: s3Correct }
+      ];
+      stageScores.sort(function(a, b) { return b.score - a.score; });
+
+      if (wrongOrSkipped.length === 0) {
+        line2 = `هیچ نقطه ضعفی نداشتی و به همه سوالات پاسخ درست دادی!`;
+      } else {
+        const missedTopics = wrongOrSkipped.slice(0, 2).map(function(r) { return r.topic; }).join(` و `);
+        line2 = `نقطه قوت تو در «` + stageScores[0].name + `» بود و بهتر است موضوع «` + missedTopics + `» را دوباره مرور کنی.`;
+      }
+
+      return line1 + ` ` + line2;
+    }
+
+    function getCompactReportText() {
+      const correctCount = appState.results.filter(function(r) { return r.status === `correct`; }).length;
+      const wrongCount = appState.results.filter(function(r) { return r.status === `wrong`; }).length;
+      const skippedCount = appState.results.filter(function(r) { return r.status === `skipped`; }).length;
+
+      let linkLine = ``;
+      if (window.location && (window.location.protocol === `http:` || window.location.protocol === `https:`)) {
+        const cleanUrl = window.location.href.split(`#`)[0];
+        linkLine = `\nلینک مستقیم آزمون: ` + cleanUrl;
+      }
+
+      return `کارنامه بازی آزمون علوم چهارم (فصل ۶: سنگ‌ها)\n` +
+        `دانش‌آموز: ` + appState.student.fname + ` ` + appState.student.lname + ` | کلاس: ` + appState.student.className + `\n` +
+        `شماره تلاش: تلاش ` + toPersianDigits(appState.attemptCount) + `\n` +
+        `نمره و سکه: ` + toPersianDigits(correctCount) + ` درست از ۱۵ سوال (` + toPersianDigits(appState.coins) + ` سکه)\n` +
+        `جزئیات: ` + toPersianDigits(correctCount) + ` درست | ` + toPersianDigits(wrongCount) + ` نادرست | ` + toPersianDigits(skippedCount) + ` نزده\n` +
+        `تهیه کننده: فروزان شاه اویسی` + linkLine;
+    }
+
+    function renderResultsReportCard() {
+      savePersistedAttemptData({ event: `quiz_finished` });
+
+      const correctCount = appState.results.filter(function(r) { return r.status === `correct`; }).length;
+      const wrongCount = appState.results.filter(function(r) { return r.status === `wrong`; }).length;
+      const skippedCount = appState.results.filter(function(r) { return r.status === `skipped`; }).length;
+
+      const attemptPill = document.getElementById(`res-attempt-pill`);
+      const studentPill = document.getElementById(`res-student-pill`);
+      const scoreMain = document.getElementById(`res-score-main`);
+      const correctEl = document.getElementById(`res-correct-count`);
+      const wrongEl = document.getElementById(`res-wrong-count`);
+      const skippedEl = document.getElementById(`res-skipped-count`);
+      const analysisEl = document.getElementById(`res-analysis-text`);
+      const barsEl = document.getElementById(`res-stage-bars`);
+      const sharePreviewEl = document.getElementById(`share-preview-text`);
+
+      if (attemptPill) attemptPill.textContent = `کارنامه تلاش ` + toPersianDigits(appState.attemptCount);
+      if (studentPill) studentPill.textContent = appState.student.fname + ` ` + appState.student.lname + ` · ` + appState.student.className;
+      if (scoreMain) scoreMain.textContent = toPersianDigits(correctCount) + ` از ۱۵`;
+      if (correctEl) correctEl.textContent = toPersianDigits(correctCount) + ` درست`;
+      if (wrongEl) wrongEl.textContent = toPersianDigits(wrongCount) + ` نادرست`;
+      if (skippedEl) skippedEl.textContent = toPersianDigits(skippedCount) + ` نزده`;
+      if (analysisEl) analysisEl.textContent = buildPerformanceAnalysis();
+      if (sharePreviewEl) sharePreviewEl.textContent = getCompactReportText();
+
+      if (barsEl) {
+        const stages = [
+          { num: 1, title: `مرحله ۱ (چهارگزینه‌ای)`, colorVar: `var(--data-3)` },
+          { num: 2, title: `مرحله ۲ (صحیح و غلط)`, colorVar: `var(--data-1)` },
+          { num: 3, title: `مرحله ۳ (کارت‌ها)`, colorVar: `var(--data-2)` }
+        ];
+        let barsHtml = ``;
+        for (let i = 0; i < stages.length; i++) {
+          const st = stages[i];
+          const sc = appState.results.filter(function(r) { return r.stage === st.num && r.status === `correct`; }).length;
+          const pct = Math.round((sc / 5) * 100);
+          barsHtml += `<div class="stage-bar-row">
+            <span>` + st.title + `</span>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ` + pct + `%; background: ` + st.colorVar + `;"></div>
+            </div>
+            <span style="text-align: left;">` + toPersianDigits(sc) + ` از ۵</span>
+          </div>`;
+        }
+        barsEl.innerHTML = barsHtml;
+      }
+
+      const statusEl = document.getElementById(`share-status`);
+      if (statusEl) statusEl.classList.remove(`visible`);
+    }
+
+    function showShareStatus(message) {
+      const box = document.getElementById(`share-status`);
+      const textEl = document.getElementById(`share-status-text`);
+      if (textEl) textEl.textContent = message;
+      if (box) box.classList.add(`visible`);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.setAttribute(`readonly`, ``);
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand(`copy`);
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyReportAndLink() {
+      const text = getCompactReportText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showShareStatus(`کارنامه فشرده با موفقیت کپی شد! حالا می‌توانید آن را در پیام‌رسان بله جای‌گذاری (Paste) کنید.`);
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      const ok = copyTextFallback(text);
+      if (ok) {
+        showShareStatus(`کارنامه فشرده کپی شد! پیام‌رسان بله را باز کرده و ارسال کنید.`);
+      } else {
+        showShareStatus(`متن کارنامه آماده است؛ لطفاً متن داخل کادر بالا را انتخاب و کپی کنید.`);
+      }
+    }
+
+    async function shareToBaleMobile() {
+      const text = getCompactReportText();
+      if (navigator.share) {
+        try {
+          const shareData = {
+            title: `کارنامه آزمون سنگ‌ها — علوم چهارم`,
+            text: text
+          };
+          if (window.location && (window.location.protocol === `http:` || window.location.protocol === `https:`)) {
+            shareData.url = window.location.href.split(`#`)[0];
+          }
+          await navigator.share(shareData);
+          showShareStatus(`پنجره اشتراک‌گذاری باز شد؛ اپلیکیشن بله (Bale) را انتخاب کنید!`);
+          return;
+        } catch (err) {
+          // User cancelled or share blocked in sandbox -> fall through to clipboard copy
+        }
+      }
+      await copyReportAndLink();
+    }
+
+    function downloadReportCardPng() {
+      const cs = getComputedStyle(document.documentElement);
+      const bg = cs.getPropertyValue(`--background`).trim() || `#fef7ff`;
+      const white = cs.getPropertyValue(`--surface-container-low`).trim() || `#ffffff`;
+      const plum = cs.getPropertyValue(`--on-surface`).trim() || `#2e1a28`;
+      const pink = cs.getPropertyValue(`--primary`).trim() || `#c2207f`;
+      const grape = cs.getPropertyValue(`--secondary`).trim() || `#7c52aa`;
+      const green = cs.getPropertyValue(`--positive`).trim() || `#15803d`;
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 900;
+      canvas.height = 540;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 900, 540);
+
+      ctx.fillStyle = white;
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 820, 460, 28);
+      ctx.fill();
+
+      ctx.strokeStyle = pink;
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      ctx.direction = `rtl`;
+      ctx.textAlign = `center`;
+
+      ctx.fillStyle = pink;
+      ctx.font = `900 32px Vazirmatn, sans-serif`;
+      ctx.fillText(`کارنامه بازی آزمون علوم چهارم — فصل ششم: سنگ‌ها`, 450, 110);
+
+      ctx.fillStyle = plum;
+      ctx.font = `700 24px Vazirmatn, sans-serif`;
+      ctx.fillText(`دانش‌آموز: ` + appState.student.fname + ` ` + appState.student.lname + `  |  کلاس: ` + appState.student.className, 450, 168);
+
+      ctx.fillStyle = grape;
+      ctx.font = `800 22px Vazirmatn, sans-serif`;
+      ctx.fillText(`شماره تلاش: تلاش ` + toPersianDigits(appState.attemptCount), 450, 215);
+
+      const correctCount = appState.results.filter(function(r) { return r.status === `correct`; }).length;
+      const wrongCount = appState.results.filter(function(r) { return r.status === `wrong`; }).length;
+      const skippedCount = appState.results.filter(function(r) { return r.status === `skipped`; }).length;
+
+      ctx.fillStyle = green;
+      ctx.font = `900 44px Vazirmatn, sans-serif`;
+      ctx.fillText(toPersianDigits(correctCount) + ` درست از ۱۵ سوال (` + toPersianDigits(appState.coins) + ` سکه)`, 450, 295);
+
+      ctx.fillStyle = plum;
+      ctx.font = `700 21px Vazirmatn, sans-serif`;
+      ctx.fillText(`درست: ` + toPersianDigits(correctCount) + `  ·  نادرست: ` + toPersianDigits(wrongCount) + `  ·  نزده: ` + toPersianDigits(skippedCount), 450, 350);
+
+      ctx.fillStyle = pink;
+      ctx.font = `800 20px Vazirmatn, sans-serif`;
+      ctx.fillText(`تهیه کننده: فروزان شاه اویسی`, 450, 445);
+
+      const dataUrl = canvas.toDataURL(`image/png`);
+      const base64 = dataUrl.split(`,`)[1];
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: `karnameh-sangha.png`
+        });
+        showShareStatus(`تصویر کارنامه آماده و ذخیره شد! می‌توانید آن را در پیام‌رسان بله ارسال کنید.`);
+      }
+    }
+
+    /* ================================================================
+       REWARD SHOP & CONFETTI CELEBRATION
+       ================================================================ */
+    function openRewardShop() {
+      const coinBadge = document.getElementById(`shop-coin-badge`);
+      const shopGrid = document.getElementById(`shop-cards-grid`);
+      const introMsg = document.getElementById(`shop-intro-msg`);
+      const celBox = document.getElementById(`prize-celebration`);
+
+      if (celBox) celBox.classList.remove(`visible`);
+      if (coinBadge) {
+        coinBadge.innerHTML = `<i data-lucide="coins" aria-hidden="true"></i><span>` + toPersianDigits(appState.coins) + ` سکه موجودی</span>`;
+      }
+      if (introMsg) {
+        if (appState.coins === 0) {
+          introMsg.textContent = `هنوز سکه‌ای جمع نکرده‌ای! یک تلاش جدید شروع کن تا اولین سکه و جایزه‌ات را بگیری.`;
+        } else {
+          introMsg.textContent = `آفرین! با ` + toPersianDigits(appState.coins) + ` سکه‌ای که داری، روی هر جایزه بازشده کلیک کن تا جشن قهرمانی شروع شود!`;
+        }
+      }
+
+      if (shopGrid) {
+        let html = ``;
+        for (let i = 0; i < PRIZES.length; i++) {
+          const p = PRIZES[i];
+          const isUnlocked = appState.coins >= p.minCoins;
+          html += `<article class="reward-card ` + (isUnlocked ? `unlocked` : `locked`) + `">
+            <span class="tag-pill ` + (isUnlocked ? `` : `tag-pill-grape`) + `">` + p.rangeLabel + `</span>
+            <div class="reward-svg-box">` + getPrizeSvg(p.id) + `</div>
+            <h3 class="section-title" style="margin: 0; font-size: var(--subhead-size);">` + p.name + `</h3>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">` +
+              (isUnlocked ? `تبریک! این جایزه برای تو باز شده است.` : `برای باز شدن به حداقل ` + toPersianDigits(p.minCoins) + ` سکه نیاز داری.`) +
+            `</p>
+            <button type="button" class="btn ` + (isUnlocked ? `btn-primary` : `btn-ghost`) + `" ` +
+              (isUnlocked ? `onclick="claimPrize('` + p.id + `')"` : `disabled`) + `>
+              <i data-lucide="` + (isUnlocked ? `award` : `lock`) + `" aria-hidden="true"></i>
+              <span>` + (isUnlocked ? `دریافت جایزه` : `قفل است`) + `</span>
+            </button>
+          </article>`;
+        }
+        shopGrid.innerHTML = html;
+      }
+
+      showView(`shop`);
+    }
+
+    function claimPrize(prizeId) {
+      const prize = PRIZES.find(function(p) { return p.id === prizeId; });
+      if (!prize || appState.coins < prize.minCoins) return;
+
+      const celBox = document.getElementById(`prize-celebration`);
+      const svgBox = document.getElementById(`celebration-prize-svg`);
+      const titleEl = document.getElementById(`celebration-prize-title`);
+      const subEl = document.getElementById(`celebration-prize-subtitle`);
+      const confettiLayer = document.getElementById(`confetti-layer`);
+
+      if (svgBox) svgBox.innerHTML = getPrizeSvg(prize.id);
+      if (titleEl) titleEl.textContent = `جایزه تو: ` + prize.name + ` (` + prize.rangeLabel + `)`;
+      if (subEl) subEl.textContent = prize.subtitle;
+
+      if (confettiLayer) {
+        confettiLayer.innerHTML = ``;
+        const colors = [`var(--primary)`, `var(--secondary)`, `var(--tertiary)`, `var(--coin-bright)`, `var(--positive)`, `var(--warning)`];
+        for (let i = 0; i < 36; i++) {
+          const piece = document.createElement(`span`);
+          piece.className = `confetti-piece`;
+          piece.style.left = Math.round(Math.random() * 96) + `%`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDelay = (Math.random() * 0.65).toFixed(2) + `s`;
+          confettiLayer.appendChild(piece);
+        }
+      }
+
+      if (celBox) {
+        celBox.classList.remove(`visible`);
+        void celBox.offsetWidth;
+        celBox.classList.add(`visible`);
+        celBox.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      refreshIcons();
+    }
+
+    function closeCelebration() {
+      const celBox = document.getElementById(`prize-celebration`);
+      if (celBox) celBox.classList.remove(`visible`);
+    }
+
+    function backToReportCard() {
+      showView(`results`);
+    }
+
+    async function startNewAttempt() {
+      appState.attemptCount += 1;
+      await savePersistedAttemptData({ event: `new_attempt_started` });
+
+      appState.questions = prepareRandomizedQuestions();
+      appState.currentIndex = 0;
+      appState.coins = 0;
+      appState.results = [];
+      appState.selectedCards = [];
+      appState.answeredCurrent = false;
+      appState.lastShownIntroStage = 0;
+
+      const fnameInput = document.getElementById(`input-fname`);
+      const lnameInput = document.getElementById(`input-lname`);
+      const classInput = document.getElementById(`input-class`);
+      if (fnameInput && appState.student.fname) fnameInput.value = appState.student.fname;
+      if (lnameInput && appState.student.lname) lnameInput.value = appState.student.lname;
+      if (classInput && appState.student.className) classInput.value = appState.student.className;
+
+      showView(`login`);
+    }
+
+    /* ================================================================
+       BOOTSTRAP & PERSISTENCE LOAD
+       ================================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved.attemptCount === `number` && saved.attemptCount >= 1) {
+            appState.attemptCount = saved.attemptCount + 1;
+          } else {
+            appState.attemptCount = 1;
+          }
+          if (saved && saved.lastStudent) {
+            const fnameEl = document.getElementById(`input-fname`);
+            const lnameEl = document.getElementById(`input-lname`);
+            const classEl = document.getElementById(`input-class`);
+            if (fnameEl && saved.lastStudent.fname) fnameEl.value = saved.lastStudent.fname;
+            if (lnameEl && saved.lastStudent.lname) lnameEl.value = saved.lastStudent.lname;
+            if (classEl && saved.lastStudent.className) classEl.value = saved.lastStudent.className;
+          }
+          // Immediately persist incremented visit/attempt counter (uneditable)
+          await savePersistedAttemptData({ event: `site_visit` });
+        }
+      } catch (e) {
+        appState.attemptCount = 1;
+      }
+
+      updateHud();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
